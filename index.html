@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeXP 🚀</title>
+<style>
+body{
+  font-family:Arial;
+  margin:0;
+  background:linear-gradient(135deg,#8ec5fc,#e0c3fc);
+}
+header{
+  text-align:center;
+  padding:25px;
+  color:white;
+}
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+.card{
+  background:white;
+  padding:20px;
+  margin:20px 0;
+  border-radius:15px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+button{
+  padding:10px 15px;
+  border:none;
+  border-radius:10px;
+  background:black;
+  color:white;
+  cursor:pointer;
+}
+.stats{
+  text-align:center;
+  font-weight:bold;
+  margin-top:10px;
+}
+ul{
+  list-style:none;
+  padding:0;
+}
+.page{
+  display:none;
+}
+.page.active{
+  display:block;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>LifeXP 🎮</h1>
+<p>Level Up Your Life</p>
+<div class="stats">
+⭐ XP: <span id="xp">0</span> |
+🔥 Streak: <span id="streak">0</span>
+</div>
+</header>
+
+<div class="container">
+
+<!-- Reading Corner -->
+<div class="card">
+<h2>📚 Reading Corner: Atomic Habits</h2>
+<p>Read the 3 pages below. XP is given only after all pages are read!</p>
+
+<div id="page1" class="page active">
+<p><b>Page 1:</b> Atomic Habits teaches that tiny changes add up to big results over time. Focusing on small habits consistently leads to remarkable improvement. Instead of aiming for goals, focus on the system: the daily routines and habits that shape your life.</p>
+<button onclick="nextPage(1)">Next Page</button>
+</div>
+
+<div id="page2" class="page">
+<p><b>Page 2:</b> Habits are formed through a cue, craving, response, and reward. Make good habits obvious, attractive, easy, and satisfying. Break bad habits by making them invisible, unattractive, hard, and unsatisfying. Focus on identity-based habits—becoming the type of person you want to be.</p>
+<button onclick="nextPage(2)">Next Page</button>
+</div>
+
+<div id="page3" class="page">
+<p><b>Page 3:</b> Success comes from small improvements stacked daily. Track your habits and reward yourself. Forget willpower; design your environment to make good habits automatic. Master the tiny behaviors consistently to transform your life over time.</p>
+<button onclick="finishReading()">Finish Reading</button>
+</div>
+</div>
+
+<!-- Exercise Ideas -->
+<div class="card">
+<h2>💪 Exercise Ideas</h2>
+<p>Watch this exercise video and follow along: <a href="https://www.youtube.com/watch?v=FB5-7tIiX-I" target="_blank" onclick="gainVideoXP()">Click to watch</a></p>
+<p>Challenge for more XP: Add 20 more jumping jacks after the video!</p>
+</div>
+
+<!-- Daily Mission -->
+<div class="card">
+<h2>🎯 Daily Mission</h2>
+<p>Watch this educational video to complete your mission and get XP:</p>
+<p><a href="https://www.youtube.com/watch?v=yQNZ0Xv1R-E" target="_blank" onclick="gainMissionXP()">Click to watch</a></p>
+</div>
+
+<!-- Kahoot Quiz -->
+<div class="card">
+<h2>🧠 Fun Quiz (Kahoot)</h2>
+<p>Click the link below to get the game PIN. Then go to <a href="https://kahoot.it/" target="_blank">Kahoot login</a> and play the quiz!</p>
+<p><a href="https://play.kahoot.it/v2/lobby?quizId=d29f81cf-11a6-462d-93ba-37ffc6c91406" target="_blank">Get the Kahoot game PIN here</a></p>
+</div>
+
+</div>
+
+<script>
+let xp = 0;
+let streak = 0;
+
+// Track if XP already given
+let readingXPGiven = false;
+let videoXPGiven = false;
+let missionXPGiven = false;
+
+// Function to navigate reading pages
+function nextPage(current){
+  document.getElementById('page'+current).classList.remove('active');
+  document.getElementById('page'+(current+1)).classList.add('active');
+}
+
+// Finish reading
+function finishReading(){
+  document.getElementById('page3').classList.remove('active');
+  if(!readingXPGiven){
+    readingXPGiven = true;
+    gainXP(30);
+    alert("Great! You finished Atomic Habits! +30 XP 🎉");
+  }
+}
+
+// XP function
+function gainXP(amount){
+  xp += amount;
+  streak +=1;
+  document.getElementById('xp').innerText = xp;
+  document.getElementById('streak').innerText = streak;
+}
+
+// Exercise video XP
+function gainVideoXP(){
+  if(!videoXPGiven){
+    videoXPGiven = true;
+    gainXP(20);
+    alert("Nice! You got XP for watching the exercise video! +20 XP 💪");
+  }
+}
+
+// Mission video XP
+function gainMissionXP(){
+  if(!missionXPGiven){
+    missionXPGiven = true;
+    gainXP(25);
+    alert("Great! XP added for completing the daily mission! +25 XP 🎯");
+  }
+}
+</script>
+
+</body>
+</html>
